@@ -1,0 +1,241 @@
+/* Colors are variables. Change them here and in the dark-mode block below. */
+:root {
+  color-scheme: light dark;
+  --bg: #f3ebdf;
+  --fg: #3b3027;
+  --plum: #6b4a34;
+  --teal: #2d5f6b;
+  --red: #98503a;
+  --gold: #a9a878;
+  --card: #fdf9f1;
+}
+/* Dark mode: applied when the visitor's device asks for it. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #2a241e;
+    --fg: #f3ebdf;
+    --card: #39312a;
+    --plum: #dcc0a4;
+    --teal: #9ac9c5;
+    --red: #e3a595;
+  }
+}
+/* Page basics */
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    1.05rem/1.55 Alegreya,
+    Georgia,
+    serif;
+}
+/* Header banner and menu */
+header {
+  background: #e2cfb4;
+  color: #3b3027;
+  padding: 2.5rem 5vw 1rem;
+  border-bottom: 8px solid var(--gold);
+}
+header h1 {
+  font-size: 3rem;
+  margin: 0;
+}
+nav a {
+  color: #1f4d59;
+  margin-right: 1.2rem;
+  display: inline-block;
+  padding: 0.4rem 0;
+}
+main,
+footer {
+  max-width: 68rem;
+  margin: auto;
+  padding: 1rem 5vw;
+}
+h2 {
+  color: var(--plum);
+  font-size: 1.8rem;
+}
+a {
+  color: var(--teal);
+}
+img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+/* Responsive columns, book cards and doors */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+article {
+  background: var(--card);
+  border-top: 5px solid var(--teal);
+  padding: 0 1rem;
+}
+.door {
+  padding: 0 1rem;
+  background: var(--card);
+  border-left: 10px solid var(--teal);
+}
+.door.i {
+  border-color: var(--red);
+}
+.door.r {
+  border-color: var(--plum);
+}
+/* Buttons */
+.btn {
+  display: inline-block;
+  background: #3d6b76;
+  color: #fff;
+  padding: 0.35rem 0.8rem;
+  border-radius: 4px;
+  text-decoration: none;
+  margin-right: 0.6rem;
+}
+/* Timelines: the vertical line and its dots */
+.tl {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.4rem;
+  border-left: 5px solid var(--gold);
+}
+.tl li {
+  position: relative;
+  margin: 0.7rem 0;
+}
+.tl li:before {
+  content: "";
+  position: absolute;
+  left: -1.95rem;
+  top: 0.4rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 3px solid var(--gold);
+}
+summary {
+  cursor: pointer;
+}
+summary b {
+  color: var(--red);
+  margin-right: 0.6rem;
+}
+details p {
+  margin: 0.3rem 0 0.6rem;
+}
+/* TRIUMPHS tables */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+td,
+th {
+  border-bottom: 1px solid var(--gold);
+  padding: 0.35rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Horizontal timelines (these rules replace the older vertical layout) */
+.tl {
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  padding: 0.8rem 0;
+  border-left: 0;
+}
+.tl li {
+  flex: 0 0 9.5rem;
+  margin: 0;
+  padding: 1.6rem 0.9rem 0 0;
+  border-top: 5px solid var(--gold);
+}
+.tl li:before {
+  left: 0;
+  top: -11px;
+}
+summary b {
+  display: block;
+}
+/* Book cards: two columns, one on narrow screens */
+.grid.books {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 40rem) {
+  .grid.books {
+    grid-template-columns: 1fr;
+  }
+}
+/* Space between the book cards and the doors */
+.grid.books {
+  margin-bottom: 2rem;
+}
+/* Clickable timeline circles (built by js/circles.js) */
+.tl {
+  padding-top: 1rem;
+}
+.tl li.has-node::before {
+  display: none;
+}
+.node {
+  position: absolute;
+  left: 0;
+  top: -0.85rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--red);
+  border: 4px solid var(--gold);
+}
+a.node:hover,
+a.node:focus-visible {
+  transform: scale(1.25);
+  outline: 2px solid var(--fg);
+}
+.node.empty {
+  background: var(--bg);
+}
+/* Space between the timeline and the doors */
+#wide {
+  margin-bottom: 2rem;
+}
+/* Timeline date buttons and their drop-down menus */
+.when {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.when b {
+  display: block;
+  color: var(--red);
+}
+.when::after {
+  content: " ▾";
+}
+.menu {
+  position: absolute;
+  inset: auto;
+  margin: 0;
+  width: 15rem;
+  padding: 0.2rem 0.9rem 0.8rem;
+  background: var(--card);
+  color: var(--fg);
+  border: 2px solid var(--gold);
+  border-radius: 6px;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 25%);
+}
